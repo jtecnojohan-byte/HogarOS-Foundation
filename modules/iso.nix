@@ -1,25 +1,23 @@
 { config, lib, pkgs, ... }:
 
 {
-  networking.hostName = "hogaros-preview";
+  networking.hostName = "hogaros";
   networking.networkmanager.enable = true;
 
-  boot.supportedFilesystems = [ "btrfs" ];
+  # First milestone: a bootable text-mode installer/development image.
+  # The custom HF desktop shell will be added in a later milestone.
+  isoImage.isoName = "hogaros-preview.iso";
 
   environment.systemPackages = with pkgs; [
     git
+    vim
+    nano
     curl
     wget
-    nano
-    vim
     pciutils
     usbutils
-    lshw
+    htop
   ];
-
-  # Early text-mode installer/development image, not the finished desktop OS.
-  isoImage.isoName = "HogarOS-Preview-0.1.0-x86_64.iso";
-  isoImage.volumeID = "HOGAROS_PREVIEW";
 
   system.stateVersion = "25.11";
 }

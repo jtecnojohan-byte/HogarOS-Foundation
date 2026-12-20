@@ -1,5 +1,5 @@
 {
-  description = "HogarOS Foundation - bootable development ISO";
+  description = "HogarOS Foundation - experimental bootable ISO";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -10,7 +10,7 @@
       nixosConfigurations.hogaros-iso = nixpkgs.lib.nixosSystem {
         inherit system;
         modules = [
-          "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
+          (nixpkgs.outPath + "/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix")
           ./modules/iso.nix
         ];
       };

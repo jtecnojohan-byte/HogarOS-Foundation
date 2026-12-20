@@ -3,7 +3,8 @@ name: Build HogarOS ISO
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
     paths:
       - "flake.nix"
       - "flake.lock"
@@ -15,9 +16,10 @@ permissions:
 
 jobs:
   build:
+    name: Build x86_64 ISO
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Check out repository
         uses: actions/checkout@v4
 
       - name: Install Nix
@@ -29,7 +31,7 @@ jobs:
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HogarOS-Preview-0.1.0-x86_64
+          name: HogarOS-Preview-ISO
           path: result/iso/*.iso
           if-no-files-found: error
           retention-days: 14

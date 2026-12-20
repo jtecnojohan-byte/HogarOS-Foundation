@@ -1,3 +1,6 @@
 /result
-/.direnv
-/direnv
+.direnv
+.direnv/
+*.qcow2
+*.vdi
+*.vbox
