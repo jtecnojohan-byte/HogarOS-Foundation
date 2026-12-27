@@ -4,8 +4,8 @@
   networking.hostName = "hogaros";
   networking.networkmanager.enable = true;
 
-  # First milestone: a bootable text-mode installer/development image.
-  # The custom HF desktop shell will be added in a later milestone.
+  # HF Shell is packaged into the preview ISO; the graphical session
+  # will be enabled after the compositor/session integration milestone.
   isoImage.isoName = "hogaros-preview.iso";
 
   environment.systemPackages = with pkgs; [
@@ -17,6 +17,7 @@
     pciutils
     usbutils
     htop
+    (callPackage ../hf-shell/package.nix { })
   ];
 
   system.stateVersion = "25.11";
